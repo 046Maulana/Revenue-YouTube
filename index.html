@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Penghasilan YouTube — Revenue & AdSense</title>
+  <title>Dashboard Penghasilan YouTube — Revenue, AdSense & Email</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,7 +112,7 @@
       <div class="p-4 rounded-2xl bg-[#F5F6F8] text-xs text-[#1F2937] space-y-1.5 mb-3.5">
         <div class="font-bold text-[#0C0C0C]" id="syncDetailTitle">Status: Menghubungkan ke Google Sheets...</div>
         <p id="syncDetailDesc" class="text-[#6B7280] leading-relaxed">
-          Dashboard otomatis mengambil data terbaru dari tab <strong>Revenue</strong> setiap beberapa menit sekali.
+          Dashboard otomatis mengambil data terbaru dari tab <strong>Revenue</strong>, jadwal video, email, &amp; logs setiap beberapa menit sekali.
         </p>
       </div>
 
@@ -200,7 +200,7 @@
   <div class="w-full max-w-[1320px] rounded-[28px] editorial-shell p-3.5 sm:p-6 lg:p-7 flex flex-col lg:flex-row gap-5 lg:gap-8">
 
     <!-- ===================================================================== -->
-    <!-- 1. LEFT VERTICAL BLACK ICON RAIL (ALA REFERENSI "F.")                 -->
+    <!-- 1. LEFT VERTICAL BLACK ICON RAIL (ALA REFERENSI "Y.")                 -->
     <!-- ===================================================================== -->
     <nav class="order-0 w-full lg:w-[68px] rounded-[22px] black-rail text-white px-4 py-3 lg:py-6 flex lg:flex-col items-center justify-between shrink-0">
       <!-- Top Brand Monogram "Y." -->
@@ -234,6 +234,14 @@
             <circle cx="17" cy="17" r="4.5" fill="#0C0C0C" stroke="currentColor" stroke-width="1.8"/>
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 15v2.2l1.4 1"/>
           </svg>
+        </button>
+
+        <!-- Icon Kotak Masuk Email (Email Ceria space & Email Pinkymoon) -->
+        <button data-nav="email" title="Kotak Masuk Email (Email Ceria space & Email Pinkymoon)" class="rail-nav-btn relative w-10 h-10 rounded-xl text-white/60 hover:text-white hover:bg-white/10 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span id="railEmailUnreadBadge" class="absolute top-1.5 right-1.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#EF4444] text-white text-[9px] font-extrabold flex items-center justify-center">6</span>
         </button>
 
         <button id="railAddBtn" title="Input Pendapatan Harian" class="w-10 h-10 rounded-xl text-white/60 hover:text-white hover:bg-white/10 flex items-center justify-center transition">
@@ -272,7 +280,7 @@
             </p>
           </div>
 
-          <!-- Editorial Monochrome Waving Character SVG (Restored Clean Reference Style) -->
+          <!-- Editorial Monochrome Waving Character SVG -->
           <svg class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 text-[#0C0C0C]" viewBox="0 0 120 115" fill="none">
             <!-- Top Hair Bun + White Hairband Accent -->
             <ellipse cx="76" cy="15" rx="11" ry="8" fill="#0C0C0C"/>
@@ -642,7 +650,7 @@
           <span id="schedRenderedDaysLabel" class="text-[11px] font-semibold text-[#6B7280] shrink-0">12 hari ditampilkan</span>
         </div>
 
-        <div id="scheduleDailyCardsContainer" class="space-y-3 max-h-[460px] overflow-y-auto slim-scroll pr-1">
+        <div id="scheduleDailyCardsContainer" class="space-y-3 max-h-[820px] overflow-y-auto slim-scroll pr-1">
           <!-- Diisi dinamis oleh JS -->
         </div>
       </div>
@@ -812,6 +820,78 @@
       </div>
 
     </div>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 4: KOTAK MASUK EMAIL (Email Ceria space & Email Pinkymoon)      -->
+    <!-- ===================================================================== -->
+    <div id="emailSlideView" class="hidden flex-1 flex-col space-y-5 min-w-0">
+
+      <!-- TOP HEADER ROW: BACK BUTTON + TITLE + SEARCH -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="backFromEmailBtn" class="w-10 h-10 rounded-full border border-[#D1D5DB] hover:border-[#0C0C0C] bg-white text-[#0C0C0C] flex items-center justify-center transition shrink-0" title="Kembali ke Dashboard Utama">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0C0C0C]">Kotak Masuk Email</h1>
+              <span id="emailActiveTabBadge" class="px-2.5 py-0.5 rounded-full bg-[#0C0C0C] text-white text-[10px] font-bold">Data Youtube • Email Ceria space</span>
+            </div>
+            <p class="text-xs font-medium text-[#6B7280]">Olah otomatis pesan mentah HTML/teks spreadsheet menjadi tampilan baca email yang bersih &amp; terstruktur.</p>
+          </div>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <svg class="w-4 h-4 text-[#0C0C0C] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <input
+            type="text"
+            id="emailSearchInput"
+            placeholder="Cari pengirim, subjek, isi email..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl soft-card text-xs font-medium text-[#0C0C0C] placeholder-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#0C0C0C]"
+          />
+        </div>
+      </div>
+
+      <!-- CHANNEL TABS SWITCHER ("Email Ceria space" & "Email Pinkymoon") -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex p-1.5 rounded-[18px] soft-card gap-1.5">
+          <button data-email-channel="ceria" class="email-channel-tab px-4 py-2 rounded-xl bg-[#0C0C0C] text-white text-xs font-extrabold flex items-center gap-2 transition">
+            <span>Email Ceria space</span>
+            <span id="badgeEmailCeriaCount" class="px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-black">3</span>
+          </button>
+          <button data-email-channel="pinkymon" class="email-channel-tab px-4 py-2 rounded-xl text-[#4B5563] hover:text-[#0C0C0C] text-xs font-bold flex items-center gap-2 transition">
+            <span>Email Pinkymoon</span>
+            <span id="badgeEmailPinkyCount" class="px-1.5 py-0.5 rounded-full bg-[#E5E7EB] text-[#0C0C0C] text-[10px] font-black">3</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="emailSyncStatusLabel" class="text-[11px] font-semibold text-[#6B7280]">Terbaru di Atas • Smart HTML Parser</span>
+        </div>
+      </div>
+
+      <!-- SPLIT INBOX VIEW: LEFT INBOX LIST + RIGHT CLEAN EMAIL READER -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0">
+
+        <!-- LEFT COLUMN (5 COLS): DAFTAR PESAN MASUK -->
+        <div class="lg:col-span-5 flex flex-col space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-extrabold text-[#0C0C0C]">Daftar Pesan Masuk</span>
+            <span id="emailListCountText" class="text-[11px] font-semibold text-[#6B7280]">3 pesan</span>
+          </div>
+
+          <div id="emailInboxListContainer" class="space-y-2.5 max-h-[540px] overflow-y-auto slim-scroll pr-1">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (7 COLS): READER EMAIL BERSIH ALA CLIENT EMAIL SUNGGUHAN -->
+        <div id="emailReaderContainer" class="lg:col-span-7 rounded-[24px] soft-card p-5 sm:p-6 flex flex-col justify-between min-h-[420px]">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <script>
@@ -844,7 +924,11 @@
       CERIA: 'Cer** Spa**',
       PINKY: 'Pin*y**on'
     };
-    const IDR_RATE = 18292;
+    const EMAIL_TABS = {
+      ceria: 'Email Ceria space',
+      pinkymon: 'Email Pinkymoon'
+    };
+    const IDR_RATE = 16000;
 
     // Data Awal Pendapatan Harian (Tab Revenue: 1-Nov-2026 s.d. 16-Nov-2026)
     const DEFAULT_REVENUE_DATA = [
@@ -972,10 +1056,69 @@
       'Pin*y**on': DEFAULT_SCHEDULE_DATA['Pin*y**on'].map((item) => ({ ...item }))
     };
 
-    let activeSlide = 'revenue'; // 'revenue' | 'schedule' | 'automation'
+    let activeSlide = 'revenue'; // 'revenue' | 'schedule' | 'automation' | 'email'
     let activeScheduleChannel = 'Cer** Spa**';
     let activeScheduleFilter = 'all';
     let scheduleSearchQuery = '';
+
+    // Data Awal Kotak Masuk Email (Tab "Email Ceria space" & "Email Pinkymoon" pada Data Youtube)
+    const DEFAULT_EMAILS_BY_CHANNEL = {
+      ceria: [
+        {
+          messageId: '1a246c521ea70',
+          waktu: '2026-12-05 22:27:14',
+          pengirim: 'Google <no-reply@accounts.google.com>',
+          subjek: 'Notifikasi keamanan',
+          isiMentah: `[image: Google]\nAnda mengizinkan Data Jadwal Youtube mengakses beberapa data Akun Google Anda\n\nanjanuraniapihayungan@gmail.com\n\nJika Anda tidak mengizinkan Data Jadwal Youtube untuk mengakses beberapa data Akun Google Anda, mungkin ada orang lain yang mencoba mengakses data Akun Google Anda.\n\nLuangkan waktu sekarang untuk memeriksa aktivitas akun Anda.\nPeriksa aktivitas\n<https://accounts.google.com/AccountChooser?Email=anjanuraniapihayungan@gmail.com>\nUntuk melakukan perubahan kapan saja pada akses yang dimiliki Data Jadwal Youtube ke data Anda, buka Akun Google Anda.\n<https://accounts.google.com/AccountChooser?Email=anjanuraniapihayungan@gmail.com>\nAnda juga dapat melihat aktivitas keamanan di\nhttps://myaccount.google.com/notifications\nAnda menerima email ini sebagai pemberitahuan tentang perubahan penting pada layanan dan Akun Google Anda.\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
+        },
+        {
+          messageId: '1a243f8103b92',
+          waktu: '2026-12-05 09:14:32',
+          pengirim: '*23 September🐣 di TikTok <noreply@tiktok.com>',
+          subjek: '23 September🐣 mengirimi Anda pesan',
+          isiMentah: `Kulaa.Furniture, balas di TikTok.\n\n23 September🐣 menunggu tanggapan Anda\n<https://www.tiktok.com/?gd_label=edm_direct>\nMengikuti Anda\n<https://www.tiktok.com/?gd_label=edm_direct>\nLihat\n<https://www.tiktok.com/?gd_label=edm_direct>\nPekanmu di TikTok\nHai Kulaa.Furniture, lihat performa videomu selama 7 hari terakhir:\n49\nPengikut baru\n3\nSuka\n4\nFavorit\nLihat lebih banyak\n<https://www.tiktok.com/?gd_label=edm_direct>\nEmail ini dibuat untuk @kulaa.furniture\nTikTok Pte. Ltd. One Raffles Quay, #26-10, South Tower, Singapore 048583`
+        },
+        {
+          messageId: '1a241c908211f',
+          waktu: '2026-12-04 19:45:10',
+          pengirim: 'YouTube Creators <no-reply@youtube.com>',
+          subjek: 'Ceria Space — Ringkasan Performa 2026 Anda',
+          isiMentah: `Creator profile picture.\n\nCeria Space\nSee how your community shaped your 2026 Year in Review:\n\n3872 new subscribers\n\n4.2M views\n\n36.8K likes\n\n25.2K hours watch time\n\nTerima kasih telah terus berkarya dan menghibur penonton di YouTube Shorts!`
+        }
+      ],
+      pinkymon: [
+        {
+          messageId: '1a246cf8edfb18',
+          waktu: '2026-12-05 22:25:09',
+          pengirim: 'Google <no-reply@accounts.google.com>',
+          subjek: 'Notifikasi keamanan',
+          isiMentah: `[image: Google]\nAnda mengizinkan Copy of Data Jadwal Youtube mengakses beberapa data Akun Google Anda\n\nmaul24750@gmail.com\n\nJika Anda tidak mengizinkan Copy of Data Jadwal Youtube untuk mengakses beberapa data Akun Google Anda, mungkin ada orang lain yang mencoba mengakses data Akun Google Anda.\n\nLuangkan waktu sekarang untuk memeriksa aktivitas akun Anda.\nPeriksa aktivitas\n<https://accounts.google.com/AccountChooser?Email=maul24750@gmail.com>\nAnda juga dapat melihat aktivitas keamanan di\nhttps://myaccount.google.com/notifications\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
+        },
+        {
+          messageId: '1a246051f26ac2',
+          waktu: '2026-12-05 18:40:21',
+          pengirim: 'Google Play <googleplay-noreply@google.com>',
+          subjek: 'Perubahan mendatang pada setelan verifikasi pembelian Google Play',
+          isiMentah: `Halo,\n\nDalam beberapa minggu mendatang, kami akan melakukan pembaruan yang memengaruhi setelan verifikasi pembelian untuk Google Play.\n\nYang berubah?\n\nBiometrik (wajah atau sidik jari) akan menjadi metode verifikasi pembelian default di Google Play, bukan sandi Akun Google.\n\nPengecualian\n\nDalam situasi berikut, perubahan ini tidak akan berlaku bagi Anda:\n• Jika Anda telah menetapkan preferensi verifikasi yang berbeda secara eksplisit\n• Jika Anda belum menyiapkan biometrik di perangkat, atau perangkat Anda tidak mendukung biometriks\n\nPerhatikan\n• Anda dapat mengubah metode verifikasi pembelian kapan saja di setelan Google Play. Pelajari lebih lanjut <https://c.gle/AGSJxQwLLuX2-uGMfweQt6OXOpq>\n• Semua biometrik yang tersimpan di perangkat Anda dapat digunakan untuk memverifikasi pembelian yang dilakukan melalui Akun Google.\n\n(c) 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
+        },
+        {
+          messageId: '1a244b9011de04',
+          waktu: '2026-12-04 03:06:08',
+          pengirim: 'Google Apps Script <noreply-apps-scripts-notifications@google.com>',
+          subjek: 'Summary of failures for Google Apps Script: Pinkymoon Data Jadwal Youtube',
+          isiMentah: `Your script, Pinkymoon Data Jadwal Youtube, has recently failed to finish successfully. A summary of the failure(s) is shown below.\n\nSummary:\nError Message Count: 3\nWe're sorry, a server error occurred. Please wait a bit and try again.\n\nStart Function Error Message Trigger End:\n• 12/4/26 12:06:07 AM WIB | fetchShortsAudienceData | We're sorry, a server error occurred. Please wait a bit and try again.\n• 12/4/26 2:06:07 AM WIB | fetchShortsAudienceData | We're sorry, a server error occurred. Please wait a bit and try again.\n• 12/4/26 3:06:07 AM WIB | fetchShortsAudienceData | We're sorry, a server error occurred. Please wait a bit and try again.\n\nSincerely,\nGoogle Apps Script`
+        }
+      ]
+    };
+
+    let emailsByChannel = {
+      ceria: DEFAULT_EMAILS_BY_CHANNEL.ceria.map((item) => ({ ...item })),
+      pinkymon: DEFAULT_EMAILS_BY_CHANNEL.pinkymon.map((item) => ({ ...item }))
+    };
+    let activeEmailChannel = 'ceria'; // 'ceria' | 'pinkymon'
+    let selectedEmailIndexByChannel = { ceria: 0, pinkymon: 0 };
+    let emailSearchQuery = '';
+    let emailShowRawSource = false;
 
     // State Penjadwalan Video & Logs (Ceria Space & Pinkymon, Tab: Logs, Sel E5:F8)
     const createDefaultCheckboxes = () => [
@@ -1010,7 +1153,7 @@
       pinkymon: createDefaultCheckboxes()
     };
 
-    // Data Awal Tab "Master Control" sesuai screenshot ceria space & pinkymoon
+    // Data Awal Tab "Master Control" sesuai ceria space & pinkymoon
     const DEFAULT_MASTER_CONTROL_BY_CHANNEL = {
       ceria: [
         {
@@ -1080,8 +1223,70 @@
 
     // Urutan terbaru di paling atas (index 0)
     const DEFAULT_AUTOMATION_LOGS_BY_CHANNEL = {
-      ceria: [],
-      pinkymon: []
+      ceria: [
+        {
+          id: 'cs-log-6',
+          waktu: '2026-11-20 6:06:22',
+          aktivitas: '1. Tarik Video - Preview Slot',
+          detail: '📅 5 Slot Jam Kosong Mendatang: 2026-11-28 00:00 | 2026-11-28 18:00 | 2026-11-29 00:00 | 2026-11-29 18:00 | 2026-11-30 00:00'
+        },
+        {
+          id: 'cs-log-5',
+          waktu: '2026-11-20 6:06:21',
+          aktivitas: '1. Tarik Video',
+          detail: 'ℹ️ Tidak ada draf Private/Unlisted kosongan di YouTube.'
+        },
+        {
+          id: 'cs-log-4',
+          waktu: '2026-11-20 6:06:20',
+          aktivitas: 'Cek Slot',
+          detail: '🔍 Total 35 slot terisi terdeteksi.'
+        },
+        {
+          id: 'cs-log-3',
+          waktu: '2026-11-20 6:06:20',
+          aktivitas: '1. Tarik Video - Preview Slot',
+          detail: '📅 5 Slot Jam Kosong Mendatang: 2026-11-28 00:00 | 2026-11-28 18:00 | 2026-11-29 00:00 | 2026-11-29 18:00 | 2026-11-30 00:00'
+        },
+        {
+          id: 'cs-log-2',
+          waktu: '2026-11-20 6:06:19',
+          aktivitas: '1. Tarik Video',
+          detail: 'ℹ️ Tidak ada draf Private/Unlisted kosongan di YouTube.'
+        },
+        {
+          id: 'cs-log-1',
+          waktu: '2026-11-20 6:06:19',
+          aktivitas: 'Cek Slot',
+          detail: '🔍 Total 35 slot terisi terdeteksi.'
+        }
+      ],
+      pinkymon: [
+        {
+          id: 'pk-log-4',
+          waktu: '2026-11-20 6:10:15',
+          aktivitas: '1. Tarik Video - Preview Slot',
+          detail: '📅 Slot Jam Kosong Mendatang Pinkymon: 2026-11-27 09:00 | 2026-11-27 18:30 | 2026-11-28 09:00 | 2026-11-28 13:00 | 2026-11-28 18:30'
+        },
+        {
+          id: 'pk-log-3',
+          waktu: '2026-11-20 6:10:14',
+          aktivitas: '1. Tarik Video',
+          detail: 'ℹ️ Memeriksa draf Private/Unlisted pada channel Pinkymon.'
+        },
+        {
+          id: 'pk-log-2',
+          waktu: '2026-11-20 6:10:13',
+          aktivitas: 'Cek Slot',
+          detail: '🔍 Total 35 slot terisi terdeteksi pada jadwal Pinkymon.'
+        },
+        {
+          id: 'pk-log-1',
+          waktu: '2026-11-20 6:10:12',
+          aktivitas: 'Scan Video Draft',
+          detail: '✅ Sinkronisasi spreadsheet Pinkymon (Tab Logs) siap digunakan.'
+        }
+      ]
     };
 
     let automationLogsByChannel = {
@@ -1092,6 +1297,8 @@
     let activeLogFilter = 'all';
     let logSearchQuery = '';
     let confirmClearLogsArmed = false;
+    let fastLogPollTimer = null;
+    let backgroundLogsPollTimer = null;
     let webhookUrlsByChannel = {
       ceria: localStorage.getItem(AUTOMATION_CHANNELS.ceria.webhookStorageKey) || '',
       pinkymon: localStorage.getItem(AUTOMATION_CHANNELS.pinkymon.webhookStorageKey) || ''
@@ -1416,7 +1623,7 @@
     }
 
     // =========================================================================
-    // 4. PARSER & LIVE AUTO-SYNC GOOGLE SHEETS (REVENUE + SCHEDULE + LOGS)
+    // 4. PARSER & LIVE AUTO-SYNC GOOGLE SHEETS (REVENUE + SCHEDULE + EMAIL + LOGS)
     // =========================================================================
     function parseCsvLine(line) {
       const result = [];
@@ -1447,16 +1654,18 @@
       const parsed = [];
       matrix.forEach((row) => {
         if (!Array.isArray(row)) return;
-        const tanggal = String(row[0] || '').trim();
-        if (/^\d{1,2}-[A-Za-z]{3}-\d{4}$/.test(tanggal)) {
+        const tgl = String(row[0] || '').trim();
+        if (/^\d{1,2}-[A-Za-z]{3}-\d{4}$/.test(tgl)) {
           const pk = parseUsdValue(row[1]);
           const cs = parseUsdValue(row[2]);
-          const tot = row[3] !== undefined && String(row[3]).trim() !== '' ? parseUsdValue(row[3]) : Number((pk + cs).toFixed(2));
+          const tot = row[3] !== undefined && String(row[3]).trim() !== ''
+            ? parseUsdValue(row[3])
+            : Number((pk + cs).toFixed(2));
           parsed.push({
-            tanggal,
-            pinkymon: Number(pk.toFixed(2)),
-            ceria: Number(cs.toFixed(2)),
-            total: Number(tot.toFixed(2))
+            tanggal: tgl,
+            pinkymon: pk,
+            ceria: cs,
+            total: tot
           });
         }
       });
@@ -1469,18 +1678,42 @@
       return false;
     }
 
+    function normalizeScheduleDate(rawDate) {
+      const str = String(rawDate || '').trim();
+      const numMatch = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (numMatch) {
+        const dd = numMatch[1].padStart(2, '0');
+        const mm = numMatch[2].padStart(2, '0');
+        return `${dd}-${mm}-${numMatch[3]}`;
+      }
+      const textMatch = str.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/);
+      if (textMatch) {
+        return `${textMatch[1].padStart(2, '0')}-${textMatch[2]}-${textMatch[3]}`;
+      }
+      return str;
+    }
+
+    function normalizeScheduleTime(rawTime) {
+      const str = String(rawTime || '').trim();
+      const m = str.match(/(\d{1,2})[:.](\d{2})/);
+      if (m) {
+        return `${m[1].padStart(2, '0')}:${m[2]} WIB`;
+      }
+      return str;
+    }
+
     function parseScheduleMatrix(matrix) {
       if (!Array.isArray(matrix) || matrix.length === 0) return [];
       const items = [];
       matrix.forEach((row) => {
         if (!Array.isArray(row)) return;
-        const tanggal = String(row[2] || '').trim();
-        if (/^\d{1,2}-\d{1,2}-\d{4}$/.test(tanggal) || /^\d{1,2}-[A-Za-z]{3}-\d{4}$/.test(tanggal)) {
+        const rawTanggal = String(row[2] || '').trim();
+        if (/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(rawTanggal) || /^\d{1,2}-[A-Za-z]{3}-\d{4}$/.test(rawTanggal)) {
           items.push({
             no: parseInt(row[0], 10) || items.length + 1,
             hari: String(row[1] || '').trim(),
-            tanggal,
-            jam: String(row[3] || '').trim(),
+            tanggal: normalizeScheduleDate(rawTanggal),
+            jam: normalizeScheduleTime(row[3]),
             jenis: String(row[4] || 'Shorts').trim(),
             judul: String(row[5] || '').trim()
           });
@@ -1564,9 +1797,47 @@
       return false;
     }
 
+    function parseEmailSheetMatrix(matrix, channelKey = 'ceria') {
+      if (!Array.isArray(matrix) || matrix.length === 0) return false;
+      const parsedEmails = [];
+
+      matrix.forEach((row, idx) => {
+        if (!Array.isArray(row)) return;
+        const msgId = String(row[0] || '').trim();
+        const waktu = String(row[1] || '').trim();
+        const pengirim = String(row[2] || '').trim();
+        const subjek = String(row[3] || '').trim();
+        const isiMentah = row[4] !== undefined && row[4] !== null ? String(row[4]).trim() : '';
+
+        if (
+          idx === 0 &&
+          (/message\s*id/i.test(msgId) || /waktu/i.test(waktu) || /pengirim/i.test(pengirim))
+        ) {
+          return;
+        }
+
+        if ((msgId || waktu) && (pengirim || subjek || isiMentah)) {
+          parsedEmails.push({
+            messageId: msgId || `${channelKey}-msg-${idx}`,
+            waktu: waktu || '-',
+            pengirim: pengirim || 'Pengirim Tidak Diketahui',
+            subjek: subjek || '(Tanpa Subjek)',
+            isiMentah
+          });
+        }
+      });
+
+      if (parsedEmails.length > 0) {
+        parsedEmails.sort((a, b) => String(b.waktu).localeCompare(String(a.waktu)));
+        emailsByChannel[channelKey] = parsedEmails;
+        return true;
+      }
+      return false;
+    }
+
     async function fetchSheetTabMatrix(tabName, cb, targetSpreadsheetId = SPREADSHEET_ID) {
-      const jsonUrl = `https://docs.google.com/spreadsheets/d/${targetSpreadsheetId}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tabName)}&cb=${cb}`;
-      const csvUrl = `https://docs.google.com/spreadsheets/d/${targetSpreadsheetId}/gviz/tq?tqx=csv&sheet=${encodeURIComponent(tabName)}&cb=${cb}`;
+      const jsonUrl = `https://docs.google.com/spreadsheets/d/${targetSpreadsheetId}/gviz/tq?tqx=out:json&headers=0&sheet=${encodeURIComponent(tabName)}&cb=${cb}`;
+      const csvUrl = `https://docs.google.com/spreadsheets/d/${targetSpreadsheetId}/gviz/tq?tqx=csv&headers=0&sheet=${encodeURIComponent(tabName)}&cb=${cb}`;
 
       try {
         const res = await fetch(jsonUrl, { cache: 'no-store' });
@@ -1604,12 +1875,13 @@
       const cb = Date.now();
       let synced = false;
 
+      // 1. Sinkronkan tab Revenue
       const revMatrix = await fetchSheetTabMatrix(SHEET_NAME, cb, SPREADSHEET_ID);
       if (revMatrix) {
         synced = parseSheetMatrix(revMatrix) || synced;
       }
 
-      // Sinkronkan juga tab jadwal "Cer** Spa**" dan "Pin*y**on"
+      // 2. Sinkronkan tab jadwal "Cer** Spa**" dan "Pin*y**on"
       for (const tabKey of Object.values(SCHEDULE_TABS)) {
         const schedMatrix = await fetchSheetTabMatrix(tabKey, cb, SPREADSHEET_ID);
         if (schedMatrix) {
@@ -1621,13 +1893,38 @@
         }
       }
 
-      // Sinkronkan tab "Logs" & Checkbox E5:F8 + tab "Master Control" dari spreadsheet Ceria Space & Pinkymon
+      // 2b. Sinkronkan tab Email ("Email Ceria space" & "Email Pinkymoon") dari Data Youtube
+      for (const [eKey, eTabName] of Object.entries(EMAIL_TABS)) {
+        const emailMatrix = await fetchSheetTabMatrix(eTabName, cb, SPREADSHEET_ID);
+        if (emailMatrix) {
+          synced = parseEmailSheetMatrix(emailMatrix, eKey) || synced;
+        }
+      }
+
+      // 3. Sinkronkan tab "Logs" & Checkbox E5:F8 + tab "Master Control" dari spreadsheet Ceria Space & Pinkymon
       for (const chCfg of Object.values(AUTOMATION_CHANNELS)) {
-        const logsMatrix = await fetchSheetTabMatrix(AUTOMATION_SHEET_NAME, cb, chCfg.spreadsheetId);
+        let logsMatrix = await fetchSheetTabMatrix(AUTOMATION_SHEET_NAME, cb, chCfg.spreadsheetId);
+        let mcMatrix = await fetchSheetTabMatrix(MASTER_CONTROL_SHEET_NAME, cb, chCfg.spreadsheetId);
+
+        // Cadangan baca via Webhook Apps Script jika akses berbagi spreadsheet masih Dibatasi
+        const chWebhook = webhookUrlsByChannel[chCfg.key];
+        if ((!logsMatrix || !mcMatrix) && chWebhook) {
+          try {
+            const readUrl = chWebhook.includes('?') ? `${chWebhook}&action=readAll&cb=${cb}` : `${chWebhook}?action=readAll&cb=${cb}`;
+            const whRes = await fetch(readUrl, { cache: 'no-store' });
+            if (whRes.ok) {
+              const whJson = await whRes.json();
+              if (whJson && whJson.ok && whJson.data) {
+                if (!logsMatrix && Array.isArray(whJson.data.logsMatrix)) logsMatrix = whJson.data.logsMatrix;
+                if (!mcMatrix && Array.isArray(whJson.data.masterMatrix)) mcMatrix = whJson.data.masterMatrix;
+              }
+            }
+          } catch (_whErr) {}
+        }
+
         if (logsMatrix) {
           synced = parseLogsSheetMatrix(logsMatrix, chCfg.key) || synced;
         }
-        const mcMatrix = await fetchSheetTabMatrix(MASTER_CONTROL_SHEET_NAME, cb, chCfg.spreadsheetId);
         if (mcMatrix) {
           synced = parseMasterControlMatrix(mcMatrix, chCfg.key) || synced;
         }
@@ -1636,29 +1933,99 @@
       const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       const detailTitle = document.getElementById('syncDetailTitle');
       const detailDesc = document.getElementById('syncDetailDesc');
-      const logsSyncEl = document.getElementById('automationLogsSyncTime');
-      const activeLogsCount = (automationLogsByChannel[activeAutomationChannel] || []).length;
+      const logsSyncTime = document.getElementById('automationLogsSyncTime');
 
       if (synced) {
         if (tinyTag) tinyTag.textContent = `Live • ${nowStr}`;
-        if (logsSyncEl) logsSyncEl.textContent = `Tab Logs • Live ${nowStr}`;
         if (detailTitle) detailTitle.textContent = `Status: Terhubung Live (${nowStr})`;
-        if (detailDesc) detailDesc.innerHTML = `Berhasil memuat <strong>${revenueData.length} hari</strong> data revenue, jadwal video &amp; <strong>${activeLogsCount} log</strong>.`;
+        if (detailDesc) detailDesc.innerHTML = `Berhasil memuat <strong>${revenueData.length} hari</strong> data revenue, jadwal video, email, &amp; logs terbaru.`;
+        if (logsSyncTime) logsSyncTime.textContent = `Tab Logs • Live (${nowStr})`;
         renderDashboard(true);
         renderScheduleSlide();
         renderAutomationSlide();
+        renderEmailSlide();
         if (showFeedback) showToast(`Data Google Sheets diperbarui (${nowStr})`);
       } else {
-        if (tinyTag) tinyTag.textContent = `Live • ${nowStr}`;
-        if (logsSyncEl) logsSyncEl.textContent = `Tab Logs • ${nowStr}`;
-        if (detailTitle) detailTitle.textContent = `Status: Sinkronisasi Aktif (${nowStr})`;
-        if (detailDesc) detailDesc.innerHTML = `Menampilkan <strong>${revenueData.length} hari</strong> data dari tab <strong>Revenue</strong>, jadwal video &amp; <strong>${activeLogsCount} log</strong>.`;
+        if (tinyTag) tinyTag.textContent = `Sheet Cache • ${nowStr}`;
+        if (detailTitle) detailTitle.textContent = `Status: Mode Sinkronisasi Lokal (${nowStr})`;
+        if (detailDesc) detailDesc.innerHTML = `Menampilkan <strong>${revenueData.length} hari</strong> data dari cache lokal.`;
+        if (logsSyncTime) logsSyncTime.textContent = `Tab Logs • Cache (${nowStr})`;
         renderScheduleSlide();
         renderAutomationSlide();
-        if (showFeedback) showToast('Data dashboard & logs diperbarui');
+        renderEmailSlide();
+        if (showFeedback) showToast('Menampilkan data terbaru dari cache sheet');
       }
 
       if (icon) icon.classList.remove('animate-spin');
+    }
+
+    async function syncOnlyAutomationLogs(channelKey = activeAutomationChannel) {
+      const chCfg = AUTOMATION_CHANNELS[channelKey];
+      if (!chCfg) return false;
+
+      const cb = Date.now();
+      let logsMatrix = await fetchSheetTabMatrix(AUTOMATION_SHEET_NAME, cb, chCfg.spreadsheetId);
+
+      const chWebhook = webhookUrlsByChannel[channelKey];
+      if (!logsMatrix && chWebhook) {
+        try {
+          const readUrl = chWebhook.includes('?') ? `${chWebhook}&action=readAll&cb=${cb}` : `${chWebhook}?action=readAll&cb=${cb}`;
+          const whRes = await fetch(readUrl, { cache: 'no-store' });
+          if (whRes.ok) {
+            const whJson = await whRes.json();
+            if (whJson && whJson.ok && whJson.data && Array.isArray(whJson.data.logsMatrix)) {
+              logsMatrix = whJson.data.logsMatrix;
+            }
+          }
+        } catch (_e) {}
+      }
+
+      if (logsMatrix) {
+        const updated = parseLogsSheetMatrix(logsMatrix, channelKey);
+        if (updated) {
+          const nowStr = new Date().toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          const logsSyncTime = document.getElementById('automationLogsSyncTime');
+          if (logsSyncTime) {
+            logsSyncTime.textContent = fastLogPollTimer
+              ? `Tab Logs • Live Streaming (${nowStr})`
+              : `Tab Logs • Live (${nowStr})`;
+          }
+          if (activeSlide === 'automation') {
+            renderAutomationSlide();
+          }
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function startFastRealtimeLogPolling(channelKey = activeAutomationChannel, durationMs = 45000) {
+      if (fastLogPollTimer) {
+        clearInterval(fastLogPollTimer);
+        fastLogPollTimer = null;
+      }
+
+      const logsSyncTime = document.getElementById('automationLogsSyncTime');
+      if (logsSyncTime) {
+        logsSyncTime.textContent = 'Tab Logs • Memantau eksekusi real-time...';
+      }
+
+      const startedAt = Date.now();
+      setTimeout(() => syncOnlyAutomationLogs(channelKey), 600);
+
+      fastLogPollTimer = setInterval(async () => {
+        if (Date.now() - startedAt >= durationMs) {
+          clearInterval(fastLogPollTimer);
+          fastLogPollTimer = null;
+          syncLiveSheet(false);
+          return;
+        }
+        await syncOnlyAutomationLogs(channelKey);
+      }, 1200);
     }
 
     function restartAutoSyncTimer() {
@@ -1671,6 +2038,16 @@
           syncLiveSheet(false);
         }, autoSyncMs);
       }
+
+      if (backgroundLogsPollTimer) {
+        clearInterval(backgroundLogsPollTimer);
+        backgroundLogsPollTimer = null;
+      }
+      backgroundLogsPollTimer = setInterval(() => {
+        if (activeSlide === 'automation' && !fastLogPollTimer) {
+          syncOnlyAutomationLogs(activeAutomationChannel);
+        }
+      }, 5000);
     }
 
     // =========================================================================
@@ -1682,15 +2059,21 @@
       const groupedMap = new Map();
 
       rows.forEach((item) => {
-        const key = item.tanggal;
+        const normalizedTanggal = normalizeScheduleDate(item.tanggal);
+        const normalizedJam = normalizeScheduleTime(item.jam);
+        const key = normalizedTanggal;
         if (!groupedMap.has(key)) {
           groupedMap.set(key, {
-            tanggal: item.tanggal,
+            tanggal: normalizedTanggal,
             hari: item.hari,
             videos: []
           });
         }
-        groupedMap.get(key).videos.push(item);
+        groupedMap.get(key).videos.push({
+          ...item,
+          tanggal: normalizedTanggal,
+          jam: normalizedJam
+        });
       });
 
       const days = Array.from(groupedMap.values()).map((dayObj) => {
@@ -1726,6 +2109,7 @@
       const mainSlide = document.getElementById('mainDashboardSlide');
       const schedSlide = document.getElementById('scheduleSlideView');
       const autoSlide = document.getElementById('automationSlideView');
+      const emailSlide = document.getElementById('emailSlideView');
 
       mainSlide.classList.add('hidden');
       mainSlide.classList.remove('lg:flex');
@@ -1733,6 +2117,10 @@
       schedSlide.classList.remove('flex');
       autoSlide.classList.add('hidden');
       autoSlide.classList.remove('flex');
+      if (emailSlide) {
+        emailSlide.classList.add('hidden');
+        emailSlide.classList.remove('flex');
+      }
 
       if (targetSlide === 'schedule') {
         schedSlide.classList.remove('hidden');
@@ -1742,6 +2130,13 @@
         autoSlide.classList.remove('hidden');
         autoSlide.classList.add('flex');
         renderAutomationSlide();
+        syncOnlyAutomationLogs(activeAutomationChannel);
+      } else if (targetSlide === 'email') {
+        if (emailSlide) {
+          emailSlide.classList.remove('hidden');
+          emailSlide.classList.add('flex');
+        }
+        renderEmailSlide();
       } else {
         mainSlide.classList.remove('hidden');
         mainSlide.classList.add('lg:flex');
@@ -1890,83 +2285,110 @@
     }
 
     // =========================================================================
-    // 6. RENDER SLIDE 3: PENJADWALAN VIDEO & DATA LOGS (CERIA SPACE & PINKYMON)
+    // 6. PENJADWALAN VIDEO, CHECKBOX E5:E8, MASTER CONTROL & DATA LOGS
     // =========================================================================
-    function getAppsScriptTemplateCode(channelKey = activeAutomationChannel) {
-      const chCfg = AUTOMATION_CHANNELS[channelKey] || AUTOMATION_CHANNELS.ceria;
+    function getAppsScriptTemplateCode() {
       return [
-        `const WEBHOOK_SHEET_ID = '${chCfg.spreadsheetId}';`,
-        `const WEBHOOK_LOGS_TAB = '${AUTOMATION_SHEET_NAME}';`,
-        `const WEBHOOK_MASTER_TAB = '${MASTER_CONTROL_SHEET_NAME}';`,
+        `const WEBHOOK_LOGS_TAB = 'Logs';`,
+        `const WEBHOOK_MASTER_TAB = 'Master Control';`,
         ``,
-        `function clearLogsSheetContent(sheet) {`,
-        `  const lastRow = sheet.getLastRow();`,
-        `  if (lastRow > 1) {`,
-        `    sheet.getRange(2, 1, lastRow - 1, 3).clearContent();`,
+        `function parseWebhookBool(val) {`,
+        `  return val === true || String(val).toLowerCase() === 'true' || val === 1 || val === '1';`,
+        `}`,
+        ``,
+        `function applyCheckboxPayload(ss, payload) {`,
+        `  const sheet = ss.getSheetByName(WEBHOOK_LOGS_TAB);`,
+        `  if (!sheet) throw new Error('Tab "' + WEBHOOK_LOGS_TAB + '" tidak ditemukan.');`,
+        `  const executedActions = [];`,
+        ``,
+        `  if (Object.prototype.hasOwnProperty.call(payload, 'E5')) {`,
+        `    const isChecked = parseWebhookBool(payload.E5);`,
+        `    sheet.getRange('E5').setValue(isChecked);`,
+        `    SpreadsheetApp.flush();`,
+        `    if (isChecked) {`,
+        `      if (typeof fetchPrivateVideos === 'function') fetchPrivateVideos();`,
+        `      sheet.getRange('E5').setValue(false);`,
+        `      executedActions.push('E5 -> fetchPrivateVideos()');`,
+        `    }`,
         `  }`,
+        ``,
+        `  if (Object.prototype.hasOwnProperty.call(payload, 'E6')) {`,
+        `    const isChecked = parseWebhookBool(payload.E6);`,
+        `    sheet.getRange('E6').setValue(isChecked);`,
+        `    SpreadsheetApp.flush();`,
+        `    if (isChecked) {`,
+        `      if (typeof autoFillBulkData === 'function') autoFillBulkData();`,
+        `      sheet.getRange('E6').setValue(false);`,
+        `      executedActions.push('E6 -> autoFillBulkData()');`,
+        `    }`,
+        `  }`,
+        ``,
+        `  if (Object.prototype.hasOwnProperty.call(payload, 'E7')) {`,
+        `    const isChecked = parseWebhookBool(payload.E7);`,
+        `    sheet.getRange('E7').setValue(isChecked);`,
+        `    SpreadsheetApp.flush();`,
+        `    if (isChecked) {`,
+        `      if (typeof pushUpdateToYouTube === 'function') pushUpdateToYouTube();`,
+        `      sheet.getRange('E7').setValue(false);`,
+        `      executedActions.push('E7 -> pushUpdateToYouTube()');`,
+        `    }`,
+        `  }`,
+        ``,
+        `  if (Object.prototype.hasOwnProperty.call(payload, 'E8')) {`,
+        `    const isChecked = parseWebhookBool(payload.E8);`,
+        `    sheet.getRange('E8').setValue(isChecked);`,
+        `    SpreadsheetApp.flush();`,
+        `    if (isChecked) {`,
+        `      const lastRow = sheet.getLastRow();`,
+        `      if (lastRow >= 2) sheet.getRange(2, 1, lastRow - 1, 3).clearContent();`,
+        `      sheet.getRange('E8').setValue(false);`,
+        `      executedActions.push('E8 -> Hapus Logs A2:C');`,
+        `    }`,
+        `  }`,
+        ``,
+        `  SpreadsheetApp.flush();`,
+        `  return executedActions;`,
         `}`,
         ``,
         `function applyMasterControlPayload(ss, cellsMap) {`,
         `  const sheet = ss.getSheetByName(WEBHOOK_MASTER_TAB);`,
-        `  if (!sheet) throw new Error('Tab ' + WEBHOOK_MASTER_TAB + ' tidak ditemukan');`,
-        `  Object.keys(cellsMap || {}).forEach(function(cell) {`,
-        `    if (/^B([1-9]|1[0-9]|20)$/i.test(cell)) {`,
-        `      const norm = cell.toUpperCase();`,
-        `      const val = String(cellsMap[cell] || '');`,
-        `      sheet.getRange(norm).setValue(val);`,
-        `      SpreadsheetApp.flush();`,
+        `  if (!sheet) throw new Error('Tab "' + WEBHOOK_MASTER_TAB + '" tidak ditemukan.');`,
+        `  const updated = [];`,
+        `  Object.keys(cellsMap || {}).forEach(function (cellRef) {`,
+        `    if (/^B([1-9]|10)$/.test(cellRef)) {`,
+        `      sheet.getRange(cellRef).setValue(cellsMap[cellRef]);`,
+        `      updated.push(cellRef);`,
         `    }`,
         `  });`,
+        `  SpreadsheetApp.flush();`,
+        `  return updated;`,
         `}`,
         ``,
-        `function applyCheckboxPayload(ss, params) {`,
-        `  const sheet = ss.getSheetByName(WEBHOOK_LOGS_TAB);`,
-        `  if (!sheet) throw new Error('Tab ' + WEBHOOK_LOGS_TAB + ' tidak ditemukan');`,
-        ``,
-        `  if (params.E5 !== undefined) {`,
-        `    const v5 = String(params.E5).toLowerCase() === 'true' || params.E5 === true;`,
-        `    sheet.getRange('E5').setValue(v5);`,
-        `    SpreadsheetApp.flush();`,
-        `    if (v5) { fetchPrivateVideos(); sheet.getRange('E5').setValue(false); SpreadsheetApp.flush(); }`,
-        `  }`,
-        ``,
-        `  if (params.E6 !== undefined) {`,
-        `    const v6 = String(params.E6).toLowerCase() === 'true' || params.E6 === true;`,
-        `    sheet.getRange('E6').setValue(v6);`,
-        `    SpreadsheetApp.flush();`,
-        `    if (v6) { autoFillBulkData(); sheet.getRange('E6').setValue(false); SpreadsheetApp.flush(); }`,
-        `  }`,
-        ``,
-        `  if (params.E7 !== undefined) {`,
-        `    const v7 = String(params.E7).toLowerCase() === 'true' || params.E7 === true;`,
-        `    sheet.getRange('E7').setValue(v7);`,
-        `    SpreadsheetApp.flush();`,
-        `    if (v7) { pushUpdateToYouTube(); sheet.getRange('E7').setValue(false); SpreadsheetApp.flush(); }`,
-        `  }`,
-        ``,
-        `  if (params.E8 !== undefined) {`,
-        `    const v8 = String(params.E8).toLowerCase() === 'true' || params.E8 === true;`,
-        `    sheet.getRange('E8').setValue(v8);`,
-        `    SpreadsheetApp.flush();`,
-        `    if (v8) { clearLogsSheetContent(sheet); sheet.getRange('E8').setValue(false); SpreadsheetApp.flush(); }`,
-        `  }`,
+        `function readAllSheetStates(ss) {`,
+        `  const logsSheet = ss.getSheetByName(WEBHOOK_LOGS_TAB);`,
+        `  const masterSheet = ss.getSheetByName(WEBHOOK_MASTER_TAB);`,
+        `  const logsRows = logsSheet && logsSheet.getLastRow() > 0 ? logsSheet.getRange(1, 1, Math.max(logsSheet.getLastRow(), 8), 6).getDisplayValues() : [];`,
+        `  const masterRows = masterSheet && masterSheet.getLastRow() > 0 ? masterSheet.getRange(1, 1, Math.max(masterSheet.getLastRow(), 10), 2).getDisplayValues() : [];`,
+        `  return { logsMatrix: logsRows, masterMatrix: masterRows };`,
         `}`,
         ``,
         `function routeWebhookPayload(payload) {`,
-        `  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(WEBHOOK_SHEET_ID);`,
-        `  if (payload && payload.action === 'updateMasterControl') {`,
+        `  const ss = SpreadsheetApp.getActiveSpreadsheet();`,
+        `  if (!ss) throw new Error('Spreadsheet aktif tidak ditemukan.');`,
+        `  if (payload && payload.action === 'readAll') {`,
+        `    return { target: 'ALL', data: readAllSheetStates(ss) };`,
+        `  } else if (payload && payload.action === 'updateMasterControl') {`,
         `    const cells = typeof payload.cells === 'string' ? JSON.parse(payload.cells) : (payload.cells || {});`,
-        `    applyMasterControlPayload(ss, cells);`,
-        `  } else {`,
-        `    applyCheckboxPayload(ss, payload || {});`,
+        `    return { target: WEBHOOK_MASTER_TAB, actions: applyMasterControlPayload(ss, cells) };`,
         `  }`,
+        `  return { target: WEBHOOK_LOGS_TAB, actions: applyCheckboxPayload(ss, payload || {}) };`,
         `}`,
         ``,
         `function doPost(e) {`,
         `  try {`,
         `    const data = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};`,
-        `    routeWebhookPayload(data);`,
-        `    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);`,
+        `    const res = routeWebhookPayload(data);`,
+        `    return ContentService.createTextOutput(JSON.stringify({ ok: true, actions: res.actions || [], data: res.data || null })).setMimeType(ContentService.MimeType.JSON);`,
         `  } catch (err) {`,
         `    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);`,
         `  }`,
@@ -1974,8 +2396,8 @@
         ``,
         `function doGet(e) {`,
         `  try {`,
-        `    routeWebhookPayload((e && e.parameter) || {});`,
-        `    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);`,
+        `    const res = routeWebhookPayload((e && e.parameter) || {});`,
+        `    return ContentService.createTextOutput(JSON.stringify({ ok: true, actions: res.actions || [], data: res.data || null })).setMimeType(ContentService.MimeType.JSON);`,
         `  } catch (err) {`,
         `    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);`,
         `  }`,
@@ -2265,9 +2687,9 @@
           `✅ Terkirim ke spreadsheet ${chCfg.sheetLabel}: ${summaryLabels}`
         );
         renderAutomationSlide();
-        showToast(`Centang terkirim ke ${chCfg.name} (${summaryLabels})`);
+        showToast(`Centang terkirim ke ${chCfg.name} — memantau log real-time...`);
 
-        setTimeout(() => syncLiveSheet(false), 2000);
+        startFastRealtimeLogPolling(channelKey, 45000);
       } catch (_err) {
         showToast(`Gagal menghubungi Webhook ${chCfg.name}`);
       } finally {
@@ -2455,6 +2877,412 @@
     }
 
     // =========================================================================
+    // 6B. SMART HTML/RAW EMAIL PARSER & RENDER SLIDE 4 (EMAIL INBOX)
+    // =========================================================================
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseSenderParts(rawSender) {
+      const s = String(rawSender || '').trim();
+      const match = s.match(/^(.*?)\s*<([^>]+)>$/);
+      if (match) {
+        const displayName = match[1].replace(/^["']|["']$/g, '').trim() || match[2];
+        return { name: displayName, address: match[2].trim() };
+      }
+      return { name: s || 'Pengirim', address: '' };
+    }
+
+    function getSenderInitials(name) {
+      const clean = String(name || '').replace(/[^A-Za-z0-9\s]/g, '').trim();
+      if (!clean) return 'EM';
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function transformRawEmailToCleanInfo(rawText) {
+      let text = String(rawText || '');
+
+      // 1. Jika berisi tag HTML penuh (<p>, <br>, <div>, <style>, <script>, dll.), ekstrak teks & tautan bersih
+      if (/<[a-z][\s\S]*>/i.test(text) && !/^<https?:\/\//i.test(text.trim())) {
+        try {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(text, 'text/html');
+          doc.querySelectorAll('style, script, head, meta, link').forEach((el) => el.remove());
+          doc.querySelectorAll('a[href]').forEach((a) => {
+            const href = a.getAttribute('href') || '';
+            const label = a.textContent.trim();
+            if (/^https?:\/\//i.test(href) && label && label !== href) {
+              a.replaceWith(` ${label} <${href}> `);
+            }
+          });
+          text = (doc.body && doc.body.innerText) || doc.body.textContent || text;
+        } catch (_err) {
+          text = text.replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, '\n');
+        }
+      }
+
+      // 2. Bersihkan placeholder gambar & token tracking mentah dari spreadsheet
+      text = text
+        .replace(/\[image:\s*[^\]]+\]/gi, '')
+        .replace(/Creator profile picture\.?/gi, '')
+        .replace(/\$emailx_[a-z0-9_]+=\d+/gi, '')
+        .replace(/\r\n/g, '\n');
+
+      // 3. Ekstrak tombol/tautan penting (<https://...>) menjadi action links rapi
+      const extractedLinks = [];
+      const rawLines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+      const cleanParagraphs = [];
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i];
+
+        const pureUrlMatch = line.match(/^<?(https?:\/\/[^\s>]+)>?$/i);
+        if (pureUrlMatch) {
+          const url = pureUrlMatch[1];
+          const prevLine = cleanParagraphs.length > 0 ? cleanParagraphs[cleanParagraphs.length - 1] : '';
+          if (prevLine && prevLine.length <= 36 && !/[.:]$/.test(prevLine) && !/^https?:\/\//i.test(prevLine)) {
+            const labelBtn = cleanParagraphs.pop();
+            if (!/unsubscribe|berhenti berlangganan|kebijakan privasi|keamanan|kelola preferensi/i.test(labelBtn)) {
+              extractedLinks.push({ label: labelBtn, url });
+            }
+          } else if (extractedLinks.length < 3 && !/unsubscribe|legal|support\.tiktok/i.test(url)) {
+            let autoLabel = 'Buka Tautan';
+            if (/myaccount\.google\.com\/notifications/i.test(url)) autoLabel = 'Aktivitas Keamanan Google';
+            else if (/accounts\.google\.com/i.test(url)) autoLabel = 'Periksa Akun Google';
+            else if (/tiktok\.com/i.test(url)) autoLabel = 'Buka di TikTok';
+            extractedLinks.push({ label: autoLabel, url });
+          }
+          continue;
+        }
+
+        const cleanedLine = line
+          .replace(/\s*<?https?:\/\/[^\s>]+>?/gi, (m) => {
+            const urlOnly = m.replace(/[<>\s]/g, '');
+            if (extractedLinks.length < 3 && !/unsubscribe|legal|support\.tiktok/i.test(urlOnly)) {
+              extractedLinks.push({ label: 'Lihat Detail Tautan', url: urlOnly });
+            }
+            return '';
+          })
+          .trim();
+
+        if (
+          !cleanedLine ||
+          /^(Ya|Tidak|Lihat|Berhenti berlangganan|Kebijakan Privasi|Kelola preferensi email)$/i.test(cleanedLine) ||
+          /^Email ini dibuat untuk/i.test(cleanedLine) ||
+          /^Harap jangan balas email ini/i.test(cleanedLine)
+        ) {
+          continue;
+        }
+
+        cleanParagraphs.push(cleanedLine);
+      }
+
+      // 4. Deteksi angka metrik/sorotan penting (misal: "3872 new subscribers", "4.2M views", "49 Pengikut baru", dll.)
+      const metricChips = [];
+      const bodyLines = [];
+      for (let i = 0; i < cleanParagraphs.length; i++) {
+        const curr = cleanParagraphs[i];
+        const next = cleanParagraphs[i + 1] || '';
+
+        const singleMetric = curr.match(/^([\d.,]+[KMB]?)\s+(new subscribers|views|likes|hours watch time|Pengikut baru|Suka|Favorit)$/i);
+        if (singleMetric) {
+          metricChips.push({ value: singleMetric[1], label: singleMetric[2] });
+          continue;
+        }
+
+        if (/^[\d.,]+[KMB]?$/.test(curr) && /^(Pengikut baru|Suka|Favorit|Subscribers|Views|Likes)$/i.test(next)) {
+          metricChips.push({ value: curr, label: next });
+          i++;
+          continue;
+        }
+
+        bodyLines.push(curr);
+      }
+
+      const uniqueLinks = [];
+      const seenUrls = new Set();
+      extractedLinks.forEach((lnk) => {
+        if (!seenUrls.has(lnk.url)) {
+          seenUrls.add(lnk.url);
+          uniqueLinks.push(lnk);
+        }
+      });
+
+      const summarySnippet = bodyLines.slice(0, 2).join(' • ') || cleanParagraphs.slice(0, 2).join(' • ');
+
+      return {
+        bodyLines,
+        metricChips,
+        links: uniqueLinks.slice(0, 3),
+        summarySnippet
+      };
+    }
+
+    function renderEmailSlide() {
+      const listContainer = document.getElementById('emailInboxListContainer');
+      const readerContainer = document.getElementById('emailReaderContainer');
+      const activeBadge = document.getElementById('emailActiveTabBadge');
+      const countText = document.getElementById('emailListCountText');
+      if (!listContainer || !readerContainer) return;
+
+      const ceriaList = emailsByChannel.ceria || [];
+      const pinkyList = emailsByChannel.pinkymon || [];
+
+      const railBadge = document.getElementById('railEmailUnreadBadge');
+      if (railBadge) railBadge.textContent = ceriaList.length + pinkyList.length;
+      document.getElementById('badgeEmailCeriaCount').textContent = ceriaList.length;
+      document.getElementById('badgeEmailPinkyCount').textContent = pinkyList.length;
+
+      const activeTabName = EMAIL_TABS[activeEmailChannel] || EMAIL_TABS.ceria;
+      if (activeBadge) activeBadge.textContent = `Data Youtube • ${activeTabName}`;
+
+      document.querySelectorAll('.email-channel-tab').forEach((btn) => {
+        const ch = btn.getAttribute('data-email-channel');
+        const badgeSpan = btn.querySelector('span:last-child');
+        if (ch === activeEmailChannel) {
+          btn.className = 'email-channel-tab px-4 py-2 rounded-xl bg-[#0C0C0C] text-white text-xs font-extrabold flex items-center gap-2 transition';
+          if (badgeSpan) badgeSpan.className = 'px-1.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-black';
+        } else {
+          btn.className = 'email-channel-tab px-4 py-2 rounded-xl text-[#4B5563] hover:text-[#0C0C0C] text-xs font-bold flex items-center gap-2 transition';
+          if (badgeSpan) badgeSpan.className = 'px-1.5 py-0.5 rounded-full bg-[#E5E7EB] text-[#0C0C0C] text-[10px] font-black';
+        }
+      });
+
+      const allItems = emailsByChannel[activeEmailChannel] || [];
+      const q = emailSearchQuery.trim().toLowerCase();
+      const filteredItems = allItems
+        .map((item, origIdx) => ({ item, origIdx, parsed: transformRawEmailToCleanInfo(item.isiMentah) }))
+        .filter(({ item, parsed }) => {
+          if (!q) return true;
+          const hay = `${item.pengirim} ${item.subjek} ${item.waktu} ${parsed.summarySnippet} ${item.isiMentah}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+      if (countText) countText.textContent = `${filteredItems.length} pesan`;
+
+      if (filteredItems.length === 0) {
+        listContainer.innerHTML = `
+          <div class="rounded-2xl soft-card p-6 text-center text-xs text-[#6B7280]">
+            Tidak ada email yang cocok dengan pencarian pada ${activeTabName}.
+          </div>
+        `;
+        readerContainer.innerHTML = `
+          <div class="flex-1 flex items-center justify-center text-xs font-medium text-[#6B7280]">
+            Pilih pesan email untuk dibaca.
+          </div>
+        `;
+        return;
+      }
+
+      let selectedOrigIdx = selectedEmailIndexByChannel[activeEmailChannel] || 0;
+      if (!filteredItems.some((x) => x.origIdx === selectedOrigIdx)) {
+        selectedOrigIdx = filteredItems[0].origIdx;
+        selectedEmailIndexByChannel[activeEmailChannel] = selectedOrigIdx;
+      }
+
+      listContainer.innerHTML = filteredItems
+        .map(({ item, origIdx, parsed }) => {
+          const isSelected = origIdx === selectedOrigIdx;
+          const sender = parseSenderParts(item.pengirim);
+          const initials = getSenderInitials(sender.name);
+          const shortTime = String(item.waktu || '').replace(/^\d{4}-/, '');
+
+          return `
+            <div
+              data-email-idx="${origIdx}"
+              class="email-list-card cursor-pointer rounded-[18px] soft-card p-3.5 transition ${
+                isSelected ? 'ring-1 ring-[#0C0C0C] bg-[#EFEFF3]' : 'hover:bg-[#EFEFF2]'
+              }"
+            >
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl ${
+                  isSelected ? 'bg-[#0C0C0C] text-white' : 'bg-white text-[#0C0C0C]'
+                } flex items-center justify-center font-black text-xs shrink-0 shadow-2xs">
+                  ${escapeHtmlSafe(initials)}
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#0C0C0C] truncate">${escapeHtmlSafe(sender.name)}</span>
+                    <span class="text-[10px] font-semibold text-[#6B7280] shrink-0">${escapeHtmlSafe(shortTime)}</span>
+                  </div>
+                  <div class="text-xs font-bold text-[#0C0C0C] truncate mt-0.5">${escapeHtmlSafe(item.subjek)}</div>
+                  <p class="text-[11px] font-medium text-[#6B7280] truncate mt-0.5">
+                    ${escapeHtmlSafe(parsed.summarySnippet)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listContainer.querySelectorAll('.email-list-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedEmailIndexByChannel[activeEmailChannel] = parseInt(card.getAttribute('data-email-idx'), 10);
+          renderEmailSlide();
+        });
+      });
+
+      // Render Right Clean Email Reader
+      const activeEntry = filteredItems.find((x) => x.origIdx === selectedOrigIdx) || filteredItems[0];
+      const mail = activeEntry.item;
+      const clean = activeEntry.parsed;
+      const senderInfo = parseSenderParts(mail.pengirim);
+      const initials = getSenderInitials(senderInfo.name);
+
+      const metricsHtml = clean.metricChips.length > 0
+        ? `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4">
+            ${clean.metricChips
+              .map(
+                (m) => `
+                <div class="rounded-2xl bg-white p-3 border border-[#E5E7EB]">
+                  <div class="text-base sm:text-lg font-black text-[#0C0C0C]">${escapeHtmlSafe(m.value)}</div>
+                  <div class="text-[10px] font-semibold text-[#6B7280] mt-0.5">${escapeHtmlSafe(m.label)}</div>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        `
+        : '';
+
+      const actionLinksHtml = clean.links.length > 0
+        ? `
+          <div class="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-[#E5E7EB]">
+            ${clean.links
+              .map(
+                (lnk) => `
+                <a
+                  href="${escapeHtmlSafe(lnk.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-full bg-[#0C0C0C] hover:bg-neutral-800 text-white text-[11px] font-bold inline-flex items-center gap-1.5 transition"
+                >
+                  <span>${escapeHtmlSafe(lnk.label)}</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3h7m0 0v7m0-7L10 14"/></svg>
+                </a>
+              `
+              )
+              .join('')}
+          </div>
+        `
+        : '';
+
+      const formattedBodyHtml = clean.bodyLines
+        .map((line) => {
+          const isHeading = /^(Yang berubah\?|Pengecualian|Perhatikan|Summary:|Start Function Error Message Trigger End:?)$/i.test(line);
+          const isBullet = line.startsWith('•') || line.startsWith('-');
+          if (isHeading) {
+            return `<h4 class="text-xs font-extrabold text-[#0C0C0C] pt-2">${escapeHtmlSafe(line)}</h4>`;
+          }
+          if (isBullet) {
+            return `<div class="pl-3 border-l-2 border-[#0C0C0C] text-xs font-medium text-[#1F2937] leading-relaxed">${escapeHtmlSafe(line)}</div>`;
+          }
+          return `<p class="text-xs sm:text-[13px] font-medium text-[#1F2937] leading-relaxed">${escapeHtmlSafe(line)}</p>`;
+        })
+        .join('');
+
+      readerContainer.innerHTML = `
+        <div>
+          <!-- Email Header Bar -->
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E5E7EB]">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#0C0C0C] text-white flex items-center justify-center font-black text-sm shrink-0">
+                ${escapeHtmlSafe(initials)}
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold text-[#0C0C0C] leading-snug">${escapeHtmlSafe(mail.subjek)}</h3>
+                <div class="text-xs font-bold text-[#1F2937] mt-0.5 truncate">${escapeHtmlSafe(senderInfo.name)}</div>
+                ${
+                  senderInfo.address
+                    ? `<div class="text-[11px] font-medium text-[#6B7280] truncate">&lt;${escapeHtmlSafe(senderInfo.address)}&gt;</div>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] text-[10px] font-bold text-[#0C0C0C]">
+                ${escapeHtmlSafe(mail.waktu)} WIB
+              </span>
+              <span class="text-[10px] font-semibold text-[#9CA3AF]">ID: ${escapeHtmlSafe(mail.messageId)}</span>
+            </div>
+          </div>
+
+          <!-- Toggle Clean View vs Raw Spreadsheet Data -->
+          <div class="flex items-center justify-between gap-2 my-3">
+            <span class="text-[11px] font-bold text-[#6B7280]">
+              ${emailShowRawSource ? 'Tampilan Data Mentah Spreadsheet (Kolom E)' : 'Informasi Email Terolah (Bersih)'}
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button id="toggleEmailRawBtn" type="button" class="px-3 py-1 rounded-full bg-white hover:bg-[#0C0C0C] text-[#0C0C0C] hover:text-white border border-[#E5E7EB] text-[10px] font-bold transition">
+                ${emailShowRawSource ? 'Lihat Tampilan Bersih' : 'Lihat Teks Mentah'}
+              </button>
+              <button id="copyCleanEmailBtn" type="button" class="px-3 py-1 rounded-full bg-[#0C0C0C] text-white text-[10px] font-bold hover:bg-neutral-800 transition">
+                Salin Isi
+              </button>
+            </div>
+          </div>
+
+          <!-- Email Body Content -->
+          ${
+            emailShowRawSource
+              ? `<pre class="rounded-2xl bg-white p-4 border border-[#E5E7EB] text-[11px] font-mono text-[#1F2937] whitespace-pre-wrap break-words max-h-[340px] overflow-y-auto slim-scroll">${escapeHtmlSafe(mail.isiMentah)}</pre>`
+              : `
+                <div class="rounded-2xl bg-white p-4 sm:p-5 border border-[#E5E7EB] space-y-2.5 max-h-[340px] overflow-y-auto slim-scroll">
+                  ${metricsHtml}
+                  ${formattedBodyHtml}
+                </div>
+                ${actionLinksHtml}
+              `
+          }
+        </div>
+      `;
+
+      const toggleRawBtn = document.getElementById('toggleEmailRawBtn');
+      if (toggleRawBtn) {
+        toggleRawBtn.addEventListener('click', () => {
+          emailShowRawSource = !emailShowRawSource;
+          renderEmailSlide();
+        });
+      }
+
+      const copyCleanBtn = document.getElementById('copyCleanEmailBtn');
+      if (copyCleanBtn) {
+        copyCleanBtn.addEventListener('click', () => {
+          const copyText = [
+            `Subjek: ${mail.subjek}`,
+            `Dari: ${mail.pengirim}`,
+            `Waktu: ${mail.waktu} WIB`,
+            '',
+            ...clean.bodyLines
+          ].join('\n');
+          const tempArea = document.createElement('textarea');
+          tempArea.value = copyText;
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          try {
+            document.execCommand('copy');
+            showToast('Isi email berhasil disalin');
+          } catch (_e) {
+            showToast('Gagal menyalin isi email');
+          }
+          document.body.removeChild(tempArea);
+        });
+      }
+    }
+
+    // =========================================================================
     // 7. MASTER RENDER & INITIALIZATION
     // =========================================================================
     function renderDashboard(autoScrollBottom = true) {
@@ -2475,6 +3303,7 @@
       renderDashboard(true);
       renderScheduleSlide();
       renderAutomationSlide();
+      renderEmailSlide();
       syncLiveSheet(false);
       restartAutoSyncTimer();
 
@@ -2491,6 +3320,8 @@
             switchSlide('schedule');
           } else if (nav === 'automation') {
             switchSlide('automation');
+          } else if (nav === 'email') {
+            switchSlide('email');
           } else {
             switchSlide('revenue');
             if (nav === 'adsense') {
@@ -2518,6 +3349,21 @@
 
       document.getElementById('backToRevenueBtn').addEventListener('click', activateOverviewRailAndSlide);
       document.getElementById('backFromAutomationBtn').addEventListener('click', activateOverviewRailAndSlide);
+      document.getElementById('backFromEmailBtn').addEventListener('click', activateOverviewRailAndSlide);
+
+      // Slide 4: Email Channel Switcher ("Email Ceria space" & "Email Pinkymoon") & Search
+      document.querySelectorAll('.email-channel-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeEmailChannel = btn.getAttribute('data-email-channel');
+          emailShowRawSource = false;
+          renderEmailSlide();
+        });
+      });
+
+      document.getElementById('emailSearchInput').addEventListener('input', (e) => {
+        emailSearchQuery = e.target.value;
+        renderEmailSlide();
+      });
 
       // Prev / Next Day Strip Buttons
       document.getElementById('prevSelectedDayBtn').addEventListener('click', () => {
