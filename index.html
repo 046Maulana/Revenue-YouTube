@@ -931,24 +931,7 @@
     const IDR_RATE = 18400;
 
     // Data Awal Pendapatan Harian (Tab Revenue: 1-Nov-2026 s.d. 16-Nov-2026)
-    const DEFAULT_REVENUE_DATA = [
-      { tanggal: '1-Nov-2026', pinkymon: 2.41, ceria: 1.95, total: 4.35 },
-      { tanggal: '2-Nov-2026', pinkymon: 2.68, ceria: 2.21, total: 4.89 },
-      { tanggal: '3-Nov-2026', pinkymon: 1.51, ceria: 2.76, total: 4.27 },
-      { tanggal: '4-Nov-2026', pinkymon: 1.55, ceria: 2.99, total: 4.54 },
-      { tanggal: '5-Nov-2026', pinkymon: 1.44, ceria: 2.18, total: 3.63 },
-      { tanggal: '6-Nov-2026', pinkymon: 1.70, ceria: 2.69, total: 4.40 },
-      { tanggal: '7-Nov-2026', pinkymon: 1.61, ceria: 2.51, total: 4.12 },
-      { tanggal: '8-Nov-2026', pinkymon: 1.78, ceria: 2.31, total: 4.09 },
-      { tanggal: '9-Nov-2026', pinkymon: 1.95, ceria: 2.29, total: 4.24 },
-      { tanggal: '10-Nov-2026', pinkymon: 2.05, ceria: 2.09, total: 4.14 },
-      { tanggal: '11-Nov-2026', pinkymon: 1.95, ceria: 1.99, total: 3.93 },
-      { tanggal: '12-Nov-2026', pinkymon: 2.34, ceria: 1.86, total: 4.19 },
-      { tanggal: '13-Nov-2026', pinkymon: 1.58, ceria: 2.72, total: 4.30 },
-      { tanggal: '14-Nov-2026', pinkymon: 1.95, ceria: 2.39, total: 4.33 },
-      { tanggal: '15-Nov-2026', pinkymon: 1.88, ceria: 2.19, total: 4.07 },
-      { tanggal: '16-Nov-2026', pinkymon: 1.82, ceria: 2.05, total: 3.87 }
-    ];
+    const DEFAULT_REVENUE_DATA = [];
 
     let revenueData = DEFAULT_REVENUE_DATA.map((item) => ({ ...item }));
     let selectedDayIndex = revenueData.length - 1;
@@ -964,86 +947,8 @@
 
     // Data Jadwal Video Awal sesuai tab "Cer** Spa**" & "Pin*y**on"
     const DEFAULT_SCHEDULE_DATA = {
-      'Cer** Spa**': [
-        { no: 1, hari: 'Kamis', tanggal: '19-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'Barely slipping past the deadliest Nextbots...' },
-        { no: 2, hari: 'Kamis', tanggal: '19-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Finn and Jake and Nextbots cornered me...' },
-        { no: 3, hari: 'Kamis', tanggal: '19-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'One tiny hesitation and these Nextbots...' },
-        { no: 4, hari: 'Kamis', tanggal: '19-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Surviving 15 seconds against Finn and Jake...' },
-        { no: 5, hari: 'Jumat', tanggal: '20-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'Maximum heart attack energy in this Nextbot run...' },
-        { no: 6, hari: 'Jumat', tanggal: '20-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Finn and Jake joined the Nextbots to stop me...' },
-        { no: 7, hari: 'Jumat', tanggal: '20-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'I forgot how to breathe during this Nextbot chase...' },
-        { no: 8, hari: 'Jumat', tanggal: '20-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Finn and Jake teamed up with Nextbots...' },
-        { no: 9, hari: 'Sabtu', tanggal: '21-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'The most stressful 15-second Nextbot escape...' },
-        { no: 10, hari: 'Sabtu', tanggal: '21-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'I gasped for air escaping Finn and Jake...' },
-        { no: 11, hari: 'Sabtu', tanggal: '21-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'My soul literally left my body during this...' },
-        { no: 12, hari: 'Sabtu', tanggal: '21-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Finn and Jake and 50 Nextbots chased me...' },
-        { no: 13, hari: 'Minggu', tanggal: '22-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'Surviving 7 seconds against 100 max Nextbots...' },
-        { no: 14, hari: 'Minggu', tanggal: '22-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Finn and Jake joined the Nextbot horde...' },
-        { no: 15, hari: 'Minggu', tanggal: '22-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'I almost threw my mouse across the room...' },
-        { no: 16, hari: 'Minggu', tanggal: '22-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'I almost lost my sanity fleeing Finn and Jake...' },
-        { no: 17, hari: 'Senin', tanggal: '23-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: "The most brutal Nextbot jumpscare I've seen..." },
-        { no: 18, hari: 'Senin', tanggal: '23-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Finn and Jake joined the Nextbots to trap me...' },
-        { no: 19, hari: 'Senin', tanggal: '23-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'Zero warning before this Nextbot horde...' },
-        { no: 20, hari: 'Senin', tanggal: '23-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: "Finn and Jake's Nextbot squad caught me..." },
-        { no: 21, hari: 'Selasa', tanggal: '24-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'Nobody is surviving this insane Nextbot...' },
-        { no: 22, hari: 'Selasa', tanggal: '24-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Squidward teamed up with Nextbots to...' },
-        { no: 23, hari: 'Selasa', tanggal: '24-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'Pure unadulterated panic running from...' },
-        { no: 24, hari: 'Selasa', tanggal: '24-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Surviving 10 seconds against Squidward...' },
-        { no: 25, hari: 'Rabu', tanggal: '25-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'My mic completely peaked from screaming...' },
-        { no: 26, hari: 'Rabu', tanggal: '25-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Squidward joined the Nextbot horde to...' },
-        { no: 27, hari: 'Rabu', tanggal: '25-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'My palms were sweating buckets during...' },
-        { no: 28, hari: 'Rabu', tanggal: '25-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: "I barely outran Squidward's insane Nextbot..." },
-        { no: 29, hari: 'Kamis', tanggal: '26-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'Barely dodging the fastest Nextbot swarm...' },
-        { no: 30, hari: 'Kamis', tanggal: '26-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Squidward teamed up with Nextbots for...' },
-        { no: 31, hari: 'Kamis', tanggal: '26-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'One split-second mistake and these Nextbots...' },
-        { no: 32, hari: 'Kamis', tanggal: '26-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Squidward and Nextbots cornered me...' },
-        { no: 33, hari: 'Jumat', tanggal: '27-11-2026', jam: '00:00 WIB', jenis: 'Shorts', judul: 'Peak nightmare fuel trying to outrun this...' },
-        { no: 34, hari: 'Jumat', tanggal: '27-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Surviving 15 seconds against Squidward...' },
-        { no: 35, hari: 'Jumat', tanggal: '27-11-2026', jam: '18:00 WIB', jenis: 'Shorts', judul: 'I held my breath the entire time escaping...' },
-        { no: 36, hari: 'Jumat', tanggal: '27-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Squidward joined the Nextbots to stall...' },
-        { no: 37, hari: 'Sabtu', tanggal: '28-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Squidward teamed up with Nextbots to...' },
-        { no: 38, hari: 'Sabtu', tanggal: '28-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: "I gasped for air escaping Squidward's..." },
-        { no: 39, hari: 'Minggu', tanggal: '29-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'Squidward and 50 Nextbots chased me...' },
-        { no: 40, hari: 'Minggu', tanggal: '29-11-2026', jam: '22:00 WIB', jenis: 'Shorts', judul: 'Squidward joined the Nextbot horde for...' },
-        { no: 41, hari: 'Senin', tanggal: '30-11-2026', jam: '04:00 WIB', jenis: 'Shorts', judul: 'I almost lost my sanity fleeing Squidward...' }
-      ],
-      'Pin*y**on': [
-        { no: 1, hari: 'Kamis', tanggal: '19-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 2, hari: 'Kamis', tanggal: '19-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 3, hari: 'Kamis', tanggal: '19-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 4, hari: 'Kamis', tanggal: '19-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 5, hari: 'Jumat', tanggal: '20-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 6, hari: 'Jumat', tanggal: '20-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 7, hari: 'Jumat', tanggal: '20-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 8, hari: 'Jumat', tanggal: '20-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 9, hari: 'Sabtu', tanggal: '21-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 10, hari: 'Sabtu', tanggal: '21-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 11, hari: 'Sabtu', tanggal: '21-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 12, hari: 'Sabtu', tanggal: '21-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 13, hari: 'Minggu', tanggal: '22-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 14, hari: 'Minggu', tanggal: '22-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 15, hari: 'Minggu', tanggal: '22-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 16, hari: 'Minggu', tanggal: '22-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 17, hari: 'Senin', tanggal: '23-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 18, hari: 'Senin', tanggal: '23-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 19, hari: 'Senin', tanggal: '23-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 20, hari: 'Senin', tanggal: '23-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 21, hari: 'Selasa', tanggal: '24-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 22, hari: 'Selasa', tanggal: '24-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 23, hari: 'Selasa', tanggal: '24-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 24, hari: 'Selasa', tanggal: '24-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 25, hari: 'Rabu', tanggal: '25-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 26, hari: 'Rabu', tanggal: '25-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 27, hari: 'Rabu', tanggal: '25-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 28, hari: 'Rabu', tanggal: '25-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 29, hari: 'Kamis', tanggal: '26-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 30, hari: 'Kamis', tanggal: '26-11-2026', jam: '09:00 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 31, hari: 'Kamis', tanggal: '26-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 32, hari: 'Kamis', tanggal: '26-11-2026', jam: '18:30 WIB', jenis: 'Shorts', judul: 'nextbots in playground mod new update...' },
-        { no: 33, hari: 'Jumat', tanggal: '27-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 34, hari: 'Jumat', tanggal: '27-11-2026', jam: '13:00 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' },
-        { no: 35, hari: 'Sabtu', tanggal: '28-11-2026', jam: '04:30 WIB', jenis: 'Shorts', judul: 'gmod play sandbox in space play nextbots...' }
-      ]
+      'Cer** Spa**': [],
+      'Pin*y**on': []
     };
 
     const EXPECTED_SLOTS = {
@@ -1063,52 +968,8 @@
 
     // Data Awal Kotak Masuk Email (Tab "Email Ceria space" & "Email Pinkymoon" pada Data Youtube)
     const DEFAULT_EMAILS_BY_CHANNEL = {
-      ceria: [
-        {
-          messageId: '1a246c521ea70',
-          waktu: '2026-12-05 22:27:14',
-          pengirim: 'Google <no-reply@accounts.google.com>',
-          subjek: 'Notifikasi keamanan',
-          isiMentah: `[image: Google]\nAnda mengizinkan Data Jadwal Youtube mengakses beberapa data Akun Google Anda\n\nanjanuraniapihayungan@gmail.com\n\nJika Anda tidak mengizinkan Data Jadwal Youtube untuk mengakses beberapa data Akun Google Anda, mungkin ada orang lain yang mencoba mengakses data Akun Google Anda.\n\nLuangkan waktu sekarang untuk memeriksa aktivitas akun Anda.\nPeriksa aktivitas\n<https://accounts.google.com/AccountChooser?Email=anjanuraniapihayungan@gmail.com>\nUntuk melakukan perubahan kapan saja pada akses yang dimiliki Data Jadwal Youtube ke data Anda, buka Akun Google Anda.\n<https://accounts.google.com/AccountChooser?Email=anjanuraniapihayungan@gmail.com>\nAnda juga dapat melihat aktivitas keamanan di\nhttps://myaccount.google.com/notifications\nAnda menerima email ini sebagai pemberitahuan tentang perubahan penting pada layanan dan Akun Google Anda.\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
-        },
-        {
-          messageId: '1a243f8103b92',
-          waktu: '2026-12-05 09:14:32',
-          pengirim: '*23 September🐣 di TikTok <noreply@tiktok.com>',
-          subjek: '23 September🐣 mengirimi Anda pesan',
-          isiMentah: `Kulaa.Furniture, balas di TikTok.\n\n23 September🐣 menunggu tanggapan Anda\n<https://www.tiktok.com/?gd_label=edm_direct>\nMengikuti Anda\n<https://www.tiktok.com/?gd_label=edm_direct>\nLihat\n<https://www.tiktok.com/?gd_label=edm_direct>\nPekanmu di TikTok\nHai Kulaa.Furniture, lihat performa videomu selama 7 hari terakhir:\n49\nPengikut baru\n3\nSuka\n4\nFavorit\nLihat lebih banyak\n<https://www.tiktok.com/?gd_label=edm_direct>\nEmail ini dibuat untuk @kulaa.furniture\nTikTok Pte. Ltd. One Raffles Quay, #26-10, South Tower, Singapore 048583`
-        },
-        {
-          messageId: '1a241c908211f',
-          waktu: '2026-12-04 19:45:10',
-          pengirim: 'YouTube Creators <no-reply@youtube.com>',
-          subjek: 'Ceria Space — Ringkasan Performa 2026 Anda',
-          isiMentah: `Creator profile picture.\n\nCeria Space\nSee how your community shaped your 2026 Year in Review:\n\n3872 new subscribers\n\n4.2M views\n\n36.8K likes\n\n25.2K hours watch time\n\nTerima kasih telah terus berkarya dan menghibur penonton di YouTube Shorts!`
-        }
-      ],
-      pinkymon: [
-        {
-          messageId: '1a246cf8edfb18',
-          waktu: '2026-12-05 22:25:09',
-          pengirim: 'Google <no-reply@accounts.google.com>',
-          subjek: 'Notifikasi keamanan',
-          isiMentah: `[image: Google]\nAnda mengizinkan Copy of Data Jadwal Youtube mengakses beberapa data Akun Google Anda\n\nmaul24750@gmail.com\n\nJika Anda tidak mengizinkan Copy of Data Jadwal Youtube untuk mengakses beberapa data Akun Google Anda, mungkin ada orang lain yang mencoba mengakses data Akun Google Anda.\n\nLuangkan waktu sekarang untuk memeriksa aktivitas akun Anda.\nPeriksa aktivitas\n<https://accounts.google.com/AccountChooser?Email=maul24750@gmail.com>\nAnda juga dapat melihat aktivitas keamanan di\nhttps://myaccount.google.com/notifications\n© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
-        },
-        {
-          messageId: '1a246051f26ac2',
-          waktu: '2026-12-05 18:40:21',
-          pengirim: 'Google Play <googleplay-noreply@google.com>',
-          subjek: 'Perubahan mendatang pada setelan verifikasi pembelian Google Play',
-          isiMentah: `Halo,\n\nDalam beberapa minggu mendatang, kami akan melakukan pembaruan yang memengaruhi setelan verifikasi pembelian untuk Google Play.\n\nYang berubah?\n\nBiometrik (wajah atau sidik jari) akan menjadi metode verifikasi pembelian default di Google Play, bukan sandi Akun Google.\n\nPengecualian\n\nDalam situasi berikut, perubahan ini tidak akan berlaku bagi Anda:\n• Jika Anda telah menetapkan preferensi verifikasi yang berbeda secara eksplisit\n• Jika Anda belum menyiapkan biometrik di perangkat, atau perangkat Anda tidak mendukung biometriks\n\nPerhatikan\n• Anda dapat mengubah metode verifikasi pembelian kapan saja di setelan Google Play. Pelajari lebih lanjut <https://c.gle/AGSJxQwLLuX2-uGMfweQt6OXOpq>\n• Semua biometrik yang tersimpan di perangkat Anda dapat digunakan untuk memverifikasi pembelian yang dilakukan melalui Akun Google.\n\n(c) 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
-        },
-        {
-          messageId: '1a244b9011de04',
-          waktu: '2026-12-04 03:06:08',
-          pengirim: 'Google Apps Script <noreply-apps-scripts-notifications@google.com>',
-          subjek: 'Summary of failures for Google Apps Script: Pinkymoon Data Jadwal Youtube',
-          isiMentah: `Your script, Pinkymoon Data Jadwal Youtube, has recently failed to finish successfully. A summary of the failure(s) is shown below.\n\nSummary:\nError Message Count: 3\nWe're sorry, a server error occurred. Please wait a bit and try again.\n\nStart Function Error Message Trigger End:\n• 12/4/26 12:06:07 AM WIB | fetchShortsAudienceData | We're sorry, a server error occurred. Please wait a bit and try again.\n• 12/4/26 2:06:07 AM WIB | fetchShortsAudienceData | We're sorry, a server error occurred. Please wait a bit and try again.\n• 12/4/26 3:06:07 AM WIB | fetchShortsAudienceData | We're sorry, a server error occurred. Please wait a bit and try again.\n\nSincerely,\nGoogle Apps Script`
-        }
-      ]
+      ceria: [],
+      pinkymon: []
     };
 
     let emailsByChannel = {
@@ -1155,64 +1016,8 @@
 
     // Data Awal Tab "Master Control" sesuai ceria space & pinkymoon
     const DEFAULT_MASTER_CONTROL_BY_CHANNEL = {
-      ceria: [
-        {
-          cell: 'B1',
-          label: 'Daftar Judul V1 (Pisahkan Koma):',
-          value: 'My soul literally left my body during this Nextbot chase, Surviving 15 seconds against Finn and Jake, Barely slipping past the deadliest Nextbots',
-          multiline: true
-        },
-        {
-          cell: 'B2',
-          label: 'Daftar Judul V2 (Pisahkan Koma):',
-          value: 'Squidward teamed up with Nextbots to hunt me down, Peak nightmare fuel trying to outrun Squidward, I almost lost my sanity fleeing Squidward',
-          multiline: true
-        },
-        {
-          cell: 'B3',
-          label: 'Deskripsi Utama (Master):',
-          value: '#gmod #gmodshorts #nextbot #garrysmod #funnygaming #shorts',
-          multiline: true
-        },
-        {
-          cell: 'B4',
-          label: 'Lokasi Video:',
-          value: 'California',
-          multiline: false
-        }
-      ],
-      pinkymon: [
-        {
-          cell: 'B1',
-          label: 'Judul Master V1 (Satu Judul):',
-          value: 'nextbots in playground mod new update games play',
-          multiline: false
-        },
-        {
-          cell: 'B2',
-          label: 'Judul Master V2 (Satu Judul):',
-          value: 'gmod play sandbox in space play nextbots in playground',
-          multiline: false
-        },
-        {
-          cell: 'B3',
-          label: 'Deskripsi Master V1:',
-          value: 'nextbots in playground mod new update games play #gmod #nextbot #shorts',
-          multiline: true
-        },
-        {
-          cell: 'B4',
-          label: 'Deskripsi Master V2:',
-          value: 'gmod play sandbox in space play nextbots in playground #gmod #sandbox #shorts',
-          multiline: true
-        },
-        {
-          cell: 'B5',
-          label: 'Lokasi Video:',
-          value: 'Jakarta, Indonesia',
-          multiline: false
-        }
-      ]
+      ceria: [],
+      pinkymon: []
     };
 
     let masterControlByChannel = {
@@ -1223,70 +1028,8 @@
 
     // Urutan terbaru di paling atas (index 0)
     const DEFAULT_AUTOMATION_LOGS_BY_CHANNEL = {
-      ceria: [
-        {
-          id: 'cs-log-6',
-          waktu: '2026-11-20 6:06:22',
-          aktivitas: '1. Tarik Video - Preview Slot',
-          detail: '📅 5 Slot Jam Kosong Mendatang: 2026-11-28 00:00 | 2026-11-28 18:00 | 2026-11-29 00:00 | 2026-11-29 18:00 | 2026-11-30 00:00'
-        },
-        {
-          id: 'cs-log-5',
-          waktu: '2026-11-20 6:06:21',
-          aktivitas: '1. Tarik Video',
-          detail: 'ℹ️ Tidak ada draf Private/Unlisted kosongan di YouTube.'
-        },
-        {
-          id: 'cs-log-4',
-          waktu: '2026-11-20 6:06:20',
-          aktivitas: 'Cek Slot',
-          detail: '🔍 Total 35 slot terisi terdeteksi.'
-        },
-        {
-          id: 'cs-log-3',
-          waktu: '2026-11-20 6:06:20',
-          aktivitas: '1. Tarik Video - Preview Slot',
-          detail: '📅 5 Slot Jam Kosong Mendatang: 2026-11-28 00:00 | 2026-11-28 18:00 | 2026-11-29 00:00 | 2026-11-29 18:00 | 2026-11-30 00:00'
-        },
-        {
-          id: 'cs-log-2',
-          waktu: '2026-11-20 6:06:19',
-          aktivitas: '1. Tarik Video',
-          detail: 'ℹ️ Tidak ada draf Private/Unlisted kosongan di YouTube.'
-        },
-        {
-          id: 'cs-log-1',
-          waktu: '2026-11-20 6:06:19',
-          aktivitas: 'Cek Slot',
-          detail: '🔍 Total 35 slot terisi terdeteksi.'
-        }
-      ],
-      pinkymon: [
-        {
-          id: 'pk-log-4',
-          waktu: '2026-11-20 6:10:15',
-          aktivitas: '1. Tarik Video - Preview Slot',
-          detail: '📅 Slot Jam Kosong Mendatang Pinkymon: 2026-11-27 09:00 | 2026-11-27 18:30 | 2026-11-28 09:00 | 2026-11-28 13:00 | 2026-11-28 18:30'
-        },
-        {
-          id: 'pk-log-3',
-          waktu: '2026-11-20 6:10:14',
-          aktivitas: '1. Tarik Video',
-          detail: 'ℹ️ Memeriksa draf Private/Unlisted pada channel Pinkymon.'
-        },
-        {
-          id: 'pk-log-2',
-          waktu: '2026-11-20 6:10:13',
-          aktivitas: 'Cek Slot',
-          detail: '🔍 Total 35 slot terisi terdeteksi pada jadwal Pinkymon.'
-        },
-        {
-          id: 'pk-log-1',
-          waktu: '2026-11-20 6:10:12',
-          aktivitas: 'Scan Video Draft',
-          detail: '✅ Sinkronisasi spreadsheet Pinkymon (Tab Logs) siap digunakan.'
-        }
-      ]
+      ceria: [],
+      pinkymon: []
     };
 
     let automationLogsByChannel = {
